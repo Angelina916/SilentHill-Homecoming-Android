@@ -14,17 +14,11 @@ jobs:
         with:
           submodules: false
 
-      - name: Init valid submodules only
-        run: git submodule update --init --recursive || true
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
