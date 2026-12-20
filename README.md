@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="app/src/main/res/drawable/ic_launcher.png" width="160" alt="Silent Hill Homecoming Logo" />
+</p>
+
 # Silent Hill: Homecoming - Android Port (Unofficial Wrapper)
 
 An optimized Android compatibility wrapper for running **Silent Hill: Homecoming** (PC version) natively on Snapdragon devices using Wine, Box64, and DXVK.
