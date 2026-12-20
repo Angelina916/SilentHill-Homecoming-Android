@@ -15,10 +15,12 @@ jobs:
           submodules: false
 
       - name: Fix C++ Submodules (OpenXR & SDL2)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           rm -rf app/src/main/cpp/OpenXR-SDK app/src/main/cpp/sdl2
-          git clone --depth 1 https://github.com app/src/main/cpp/OpenXR-SDK
-          git clone --depth 1 --branch release-2.30.9 https://github.com app/src/main/cpp/sdl2
+          gh repo clone KhronosGroup/OpenXR-SDK app/src/main/cpp/OpenXR-SDK -- --depth 1
+          gh repo clone libsdl-org/SDL app/src/main/cpp/sdl2 -- --depth 1 --branch release-2.30.9
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
