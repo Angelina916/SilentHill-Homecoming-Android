@@ -111,7 +111,10 @@ public class ContainersFragment extends Fragment {
             btnPlay.setOnClickListener(v -> {
                 ArrayList<Container> containers = manager.getContainers();
                 if (containers != null && !containers.isEmpty()) {
-                    runContainer(containers.get(0));
+                                       Intent intent = new Intent(getContext(), XServerDisplayActivity.class);
+                    intent.putExtra("container_id", containers.get(0).id);
+                    startActivity(intent);
+ 
                 } else {
                     if (heroLayout != null) heroLayout.setVisibility(View.GONE);
                     recyclerView.setVisibility(View.VISIBLE);
