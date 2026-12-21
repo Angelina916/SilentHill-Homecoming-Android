@@ -1,14 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://android.com"
+    xmlns:app="http://android.com"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#0B0B0D">
+
+    <LinearLayout
+        android:id="@+id/LauncherHeroLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="170dp"
+            android:layout_height="170dp"
+            android:layout_marginBottom="20dp"
+            android:src="@drawable/ic_launcher" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:letterSpacing="0.08"
+            android:text="SILENT HILL: HOMECOMING"
+            android:textColor="#F2F2F2"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="32dp"
+            android:gravity="center"
+            android:text="Android Port Edition • Snapdragon / DXVK"
+            android:textColor="#9E9E9E"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/BtnPlayGame"
+            android:layout_width="260dp"
+            android:layout_height="56dp"
+            android:backgroundTint="#8B0000"
+            android:text="▶  PLAY GAME"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/BtnManageContainers"
+            android:layout_width="260dp"
+            android:layout_height="46dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#1E1E24"
+            android:text="CONTAINERS &amp; SETTINGS"
+            android:textColor="#CCCCCC"
+            android:textSize="13sp" />
+    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
-        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/RecyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="#121216"
         android:scrollbars="vertical"
+        android:visibility="gone"
         app:layoutManager="LinearLayoutManager" />
 
     <TextView
@@ -16,7 +74,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center"
-        android:text="@string/no_items_to_display_containers"
+        android:text="@string/no_items_to_display"
         android:textSize="24sp"
         android:visibility="gone" />
 </FrameLayout>
