@@ -94,21 +94,47 @@ public class ContainersFragment extends Fragment {
         ((AppCompatActivity) getActivity()).getSupportActionBar().setTitle(R.string.containers);
     }
 
-    @Nullable
+        @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         FrameLayout frameLayout = (FrameLayout) inflater.inflate(R.layout.containers_fragment, container, false);
         recyclerView = frameLayout.findViewById(R.id.RecyclerView);
         emptyTextView = frameLayout.findViewById(R.id.TVEmptyText);
+        View heroLayout = frameLayout.findViewById(R.id.LauncherHeroLayout);
+        View btnPlay = frameLayout.findViewById(R.id.BtnPlayGame);
+        View btnManage = frameLayout.findViewById(R.id.BtnManageContainers);
+
         recyclerView.setLayoutManager(new LinearLayoutManager(recyclerView.getContext()));
         recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
+
+        if (btnPlay != null) {
+            btnPlay.setOnClickListener(v -> {
+                ArrayList<Container> containers = manager.getContainers();
+                if (containers != null && !containers.isEmpty()) {
+                    runContainer(containers.get(0));
+                } else {
+                    if (heroLayout != null) heroLayout.setVisibility(View.GONE);
+                    recyclerView.setVisibility(View.VISIBLE);
+                    Toast.makeText(getContext(), "Tap + at top right to create your Silent Hill container first", Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+        if (btnManage != null) {
+            btnManage.setOnClickListener(v -> {
+                if (heroLayout != null) heroLayout.setVisibility(View.GONE);
+                recyclerView.setVisibility(View.VISIBLE);
+                ArrayList<Container> containers = manager.getContainers();
+                if (containers.isEmpty()) emptyTextView.setVisibility(View.VISIBLE);
+            });
+        }
+
         return frameLayout;
     }
 
     private void loadContainersList() {
         ArrayList<Container> containers = manager.getContainers();
         recyclerView.setAdapter(new ContainersAdapter(containers));
-        if (containers.isEmpty()) emptyTextView.setVisibility(View.VISIBLE);
     }
 
 
